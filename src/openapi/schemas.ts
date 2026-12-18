@@ -1,4 +1,5 @@
 import { z } from "@hono/zod-openapi";
+import { BARCODE_TYPES } from "../constants/barcodes.js";
 
 // ─── Primitives ──────────────────────────────────────────────────────────────
 
@@ -93,6 +94,9 @@ export const FirmFullSchema = z
       .describe(
         "Whether DIA campaign discounts are fetched on sync and surfaced on public product lookups. Off by default.",
       ),
+    barcodeTypes: z
+      .array(z.enum(BARCODE_TYPES))
+      .describe("The barcode types the mobile app's scanner reads for this firm."),
     estimatedNextSyncCost: z
       .string()
       .nullable()
@@ -421,6 +425,13 @@ export const FirmFormBodySchema = z
       .optional()
       .describe(
         "Whether DIA campaign discounts are fetched on sync and surfaced on public product lookups. Defaults to false on creation.",
+      ),
+    barcodeTypes: z
+      .array(z.enum(BARCODE_TYPES))
+      .min(1)
+      .optional()
+      .describe(
+        "The barcode types the mobile app's scanner reads for this firm. Defaults to everything except code-93 on creation.",
       ),
   })
   .openapi("FirmFormBody");

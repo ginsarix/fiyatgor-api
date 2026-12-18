@@ -8,6 +8,10 @@ import {
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
+import {
+  BARCODE_TYPES,
+  DEFAULT_BARCODE_TYPES,
+} from "../../constants/barcodes.js";
 
 export const priceFieldEnum = pgEnum("price_field_enum", [
   "fiyat1",
@@ -39,6 +43,11 @@ export const firmsTable = pgTable(
     maxProductNameCharacters: integer("max_product_name_characters"),
     // off by default — settable by the firm's own users (PATCH /admin/firm) or a superadmin
     discountsEnabled: boolean("discounts_enabled").notNull().default(false),
+    // the only types the mobile app's scanner reads while connected to this firm
+    barcodeTypes: text("barcode_types", { enum: BARCODE_TYPES })
+      .array()
+      .notNull()
+      .default(DEFAULT_BARCODE_TYPES),
     // DIA credit estimate for the next sync, computed from the discount count seen on the last
     // sync that had discounts enabled — an estimate because discounts may change in DIA before
     // the next sync actually runs. null until a discounts-enabled sync has run at least once.

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BARCODE_TYPES } from "../constants/barcodes.js";
 
 export const serverCodeValidation = z
   .string()
@@ -56,6 +57,13 @@ export const firmFormValidation = z.object({
   // every unrelated firm update. leaving it optional lets the DB column's own default apply
   // instead, only on creation, when it's genuinely omitted.
   discountsEnabled: z.boolean().optional(),
+
+  // no .default() for the same reason as discountsEnabled
+  barcodeTypes: z
+    .array(z.enum(BARCODE_TYPES))
+    .min(1, { error: "En az bir barkod türü seçilmelidir" })
+    .transform((types) => [...new Set(types)])
+    .optional(),
 });
 
 export const userFormValidation = z.object({
