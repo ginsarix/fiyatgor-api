@@ -146,6 +146,11 @@ export const UpdatedFirmResponseSchema = z
   })
   .openapi("UpdatedFirmResponse");
 
+export const SuperAdminUpdatedFirmResponseSchema =
+  UpdatedFirmResponseSchema.extend({
+    updatedFirm: FirmFullSchema.omit({ diaUsername: true, diaApiKey: true }),
+  }).openapi("SuperAdminUpdatedFirmResponse");
+
 // ─── Job ─────────────────────────────────────────────────────────────────────
 
 export const JobSchema = z

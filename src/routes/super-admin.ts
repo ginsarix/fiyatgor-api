@@ -155,7 +155,13 @@ export function registerSuperAdminRoutes(app: Hono) {
       return c.json(
         {
           message: "Firma başarıyla güncellendi",
-          updatedFirm: { ...updatedFirm, diaPassword: undefined },
+          // the stored credentials stay on the server, like in the firm list
+          updatedFirm: {
+            ...updatedFirm,
+            diaUsername: undefined,
+            diaPassword: undefined,
+            diaApiKey: undefined,
+          },
           warning,
         },
         200,
