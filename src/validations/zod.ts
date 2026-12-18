@@ -13,6 +13,10 @@ export const authFormValidation = z.object({
   password: z.string().min(1, { error: "Parola boş olamaz" }),
 });
 
+// no zod .default() on any field: under .partial() (used by PATCH routes) a default fires even when
+// the key is entirely absent from the request body, which would silently reset that field on every
+// unrelated firm update. leaving them optional lets the DB columns' own defaults apply instead, only
+// on creation, when they're genuinely omitted.
 export const firmFormValidation = z.object({
   firmCode: z.string().min(1),
   name: z.string().min(1),
@@ -36,7 +40,7 @@ export const firmFormValidation = z.object({
       "fiyat9",
       "fiyat10",
     ])
-    .default("fiyat1"),
+    .optional(),
 
   maxProductNameCharacters: z
     .number({
@@ -48,13 +52,8 @@ export const firmFormValidation = z.object({
     .positive({
       error: "Ürün adı uzunluğu geçerli bir sayı olmalıdır",
     })
-    .nullish()
-    .default(null),
+    .nullish(),
 
-  // no zod .default() here: under .partial() (used by PATCH routes) a default fires even when
-  // the key is entirely absent from the request body, which would silently reset this field on
-  // every unrelated firm update. leaving it optional lets the DB column's own default apply
-  // instead, only on creation, when it's genuinely omitted.
   discountsEnabled: z.boolean().optional(),
 });
 

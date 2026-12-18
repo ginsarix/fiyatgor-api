@@ -12,6 +12,7 @@ import { jobsTable } from "../db/schemas/jobs.js";
 import { usersTable } from "../db/schemas/users.js";
 import {
   applyFirmDiaCredentialsVerification,
+  resolveDiaApiKey,
   verifyFirmDiaCredentials,
   withEncryptedDiaPassword,
 } from "../services/firm.js";
@@ -141,7 +142,7 @@ export function registerSuperAdminRoutes(app: Hono) {
         .update(firmsTable)
         .set({
           ...withEncryptedDiaPassword(input),
-          diaApiKey: input.diaApiKey ?? "",
+          diaApiKey: resolveDiaApiKey(firm, input),
         })
         .where(eq(firmsTable.id, Number(id)))
         .returning();
@@ -154,7 +155,13 @@ export function registerSuperAdminRoutes(app: Hono) {
       return c.json(
         {
           message: "Firma başarıyla güncellendi",
-          updatedFirm: { ...updatedFirm, diaPassword: undefined },
+          // the stored credentials stay on the server, like in the firm list
+          updatedFirm: {
+            ...updatedFirm,
+            diaUsername: undefined,
+            diaPassword: undefined,
+            diaApiKey: undefined,
+          },
           warning,
         },
         200,

@@ -23,6 +23,7 @@ import { adminAuth, firmAuth } from "../middlewares/auth.js";
 import {
   applyFirmDiaCredentialsVerification,
   getFirmById,
+  resolveDiaApiKey,
   verifyFirmDiaCredentials,
   withEncryptedDiaPassword,
 } from "../services/firm.js";
@@ -420,7 +421,7 @@ export function registerAdminRoutes(app: Hono) {
           .update(firmsTable)
           .set({
             ...withEncryptedDiaPassword(formInput),
-            diaApiKey: formInput.diaApiKey ?? "",
+            diaApiKey: resolveDiaApiKey(firm, formInput),
           })
           .where(eq(firmsTable.id, firmId))
           .returning();

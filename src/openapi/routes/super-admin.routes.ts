@@ -7,7 +7,7 @@ import {
 	FirmIdParamSchema,
 	FirmsResponseSchema,
 	MessageSchema,
-	UpdatedFirmResponseSchema,
+	SuperAdminUpdatedFirmResponseSchema,
 	UpdateFirmBodySchema,
 	UsersResponseSchema,
 } from '../schemas.js';
@@ -210,7 +210,7 @@ export const updateFirmByIdRoute = createRoute({
 	},
 	responses: {
 		200: {
-			content: { 'application/json': { schema: UpdatedFirmResponseSchema } },
+			content: { 'application/json': { schema: SuperAdminUpdatedFirmResponseSchema } },
 			description: 'Firm updated successfully',
 		},
 		404: {

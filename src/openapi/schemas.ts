@@ -146,6 +146,11 @@ export const UpdatedFirmResponseSchema = z
   })
   .openapi("UpdatedFirmResponse");
 
+export const SuperAdminUpdatedFirmResponseSchema =
+  UpdatedFirmResponseSchema.extend({
+    updatedFirm: FirmFullSchema.omit({ diaUsername: true, diaApiKey: true }),
+  }).openapi("SuperAdminUpdatedFirmResponse");
+
 // ─── Job ─────────────────────────────────────────────────────────────────────
 
 export const JobSchema = z
@@ -414,7 +419,8 @@ export const FirmFormBodySchema = z
         "fiyat1", "fiyat2", "fiyat3", "fiyat4", "fiyat5",
         "fiyat6", "fiyat7", "fiyat8", "fiyat9", "fiyat10",
       ])
-      .default("fiyat1"),
+      .optional()
+      .describe("Defaults to fiyat1 on creation."),
     maxProductNameCharacters: z.number().int().positive().nullish(),
     discountsEnabled: z
       .boolean()
