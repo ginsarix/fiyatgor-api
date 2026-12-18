@@ -1,9 +1,12 @@
 import { createRoute } from "@hono/zod-openapi";
 import {
   FirmCodeAndBarcodeParamsSchema,
+  FirmCodeParamSchema,
+  FirmSettingsResponseSchema,
   MessageSchema,
   ProductResponseSchema,
   ServerCodeAndBarcodeParamsSchema,
+  ServerCodeParamSchema,
 } from "../schemas.js";
 
 export const getProductByBarcodeRoute = createRoute({
@@ -54,6 +57,50 @@ export const getProductByFirmCodeBarcodeRoute = createRoute({
     422: {
       content: { "application/json": { schema: MessageSchema } },
       description: "Validation error (invalid firmCode or barcode)",
+    },
+  },
+});
+
+export const getFirmSettingsByServerCodeRoute = createRoute({
+  method: "get",
+  path: "/servers/{serverCode}/settings",
+  tags: ["Public"],
+  summary: "Get firm settings by DIA server code",
+  description:
+    "Returns the settings the mobile app needs when it connects to a firm. No authentication required.",
+  request: {
+    params: ServerCodeParamSchema,
+  },
+  responses: {
+    200: {
+      content: { "application/json": { schema: FirmSettingsResponseSchema } },
+      description: "Firm settings",
+    },
+    404: {
+      content: { "application/json": { schema: MessageSchema } },
+      description: "Firm not found",
+    },
+  },
+});
+
+export const getFirmSettingsByFirmCodeRoute = createRoute({
+  method: "get",
+  path: "/firms/{firmCode}/settings",
+  tags: ["Public"],
+  summary: "Get firm settings by firm code",
+  description:
+    "Returns the settings the mobile app needs when it connects to a firm. No authentication required.",
+  request: {
+    params: FirmCodeParamSchema,
+  },
+  responses: {
+    200: {
+      content: { "application/json": { schema: FirmSettingsResponseSchema } },
+      description: "Firm settings",
+    },
+    404: {
+      content: { "application/json": { schema: MessageSchema } },
+      description: "Firm not found",
     },
   },
 });

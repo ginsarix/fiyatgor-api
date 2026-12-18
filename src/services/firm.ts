@@ -38,6 +38,35 @@ export async function getFirmIdByServerCode(db: DB, serverCode: string) {
   return firm ?? null;
 }
 
+// public, so only select what the mobile app needs
+const firmSettingsColumns = { barcodeTypes: firmsTable.barcodeTypes };
+
+type FirmSettings = Pick<SelectableFirm, "barcodeTypes">;
+
+export async function getFirmSettingsByFirmCode(
+  db: DB,
+  firmCode: string,
+): Promise<FirmSettings | null> {
+  const [settings] = await db
+    .select(firmSettingsColumns)
+    .from(firmsTable)
+    .where(eq(firmsTable.firmCode, firmCode));
+
+  return settings ?? null;
+}
+
+export async function getFirmSettingsByServerCode(
+  db: DB,
+  serverCode: string,
+): Promise<FirmSettings | null> {
+  const [settings] = await db
+    .select(firmSettingsColumns)
+    .from(firmsTable)
+    .where(eq(firmsTable.diaServerCode, serverCode));
+
+  return settings ?? null;
+}
+
 export async function getFirmById(db: DB, id: number) {
   const [firm] = await db
     .select()

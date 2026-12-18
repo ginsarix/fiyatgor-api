@@ -547,6 +547,22 @@ export const FirmCodeAndBarcodeParamsSchema = z.object({
   barcode,
 });
 
+export const ServerCodeParamSchema = ServerCodeAndBarcodeParamsSchema.pick({
+  serverCode: true,
+});
+
+export const FirmCodeParamSchema = FirmCodeAndBarcodeParamsSchema.pick({
+  firmCode: true,
+});
+
+export const FirmSettingsResponseSchema = z
+  .object({
+    barcodeTypes: z
+      .array(z.enum(BARCODE_TYPES))
+      .describe("The barcode types the mobile app's scanner should read"),
+  })
+  .openapi("FirmSettingsResponse");
+
 export const StockRowSchema = z
   .object({
     stockCode: z.string().min(1).openapi({ example: "STK001" }),

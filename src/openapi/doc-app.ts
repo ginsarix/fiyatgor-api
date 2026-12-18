@@ -24,6 +24,8 @@ import {
 } from "./routes/auth.routes.js";
 import {
   getProductByBarcodeRoute,
+  getFirmSettingsByFirmCodeRoute,
+  getFirmSettingsByServerCodeRoute,
   getProductByFirmCodeBarcodeRoute,
 } from "./routes/public.routes.js";
 import {
@@ -57,6 +59,8 @@ docApp.openapi(logoutRoute, stub);
 // ─── Public ───────────────────────────────────────────────────────────────────
 docApp.openapi(getProductByBarcodeRoute, stub);
 docApp.openapi(getProductByFirmCodeBarcodeRoute, stub);
+docApp.openapi(getFirmSettingsByServerCodeRoute, stub);
+docApp.openapi(getFirmSettingsByFirmCodeRoute, stub);
 
 // ─── Admin – Products ─────────────────────────────────────────────────────────
 docApp.openapi(syncProductsRoute, stub);
