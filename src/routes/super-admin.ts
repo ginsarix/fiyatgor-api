@@ -12,6 +12,7 @@ import { jobsTable } from "../db/schemas/jobs.js";
 import { usersTable } from "../db/schemas/users.js";
 import {
   applyFirmDiaCredentialsVerification,
+  resolveDiaApiKey,
   verifyFirmDiaCredentials,
   withEncryptedDiaPassword,
 } from "../services/firm.js";
@@ -141,7 +142,7 @@ export function registerSuperAdminRoutes(app: Hono) {
         .update(firmsTable)
         .set({
           ...withEncryptedDiaPassword(input),
-          diaApiKey: input.diaApiKey ?? "",
+          diaApiKey: resolveDiaApiKey(firm, input),
         })
         .where(eq(firmsTable.id, Number(id)))
         .returning();

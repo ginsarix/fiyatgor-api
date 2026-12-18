@@ -67,6 +67,19 @@ type DiaCredentialsInput = {
 } & Record<string, unknown>;
 
 /**
+ * The DIA API key a firm will end up with after saving {@link input}, the stored one if none is sent
+ * @returns "" for a firm without a key, DIA logins need a string
+ */
+export function resolveDiaApiKey(
+  stored: Pick<StoredDiaCredentials, "diaApiKey"> | null,
+  input: Pick<DiaCredentialsInput, "diaApiKey">,
+) {
+  return (
+    (input.diaApiKey !== undefined ? input.diaApiKey : stored?.diaApiKey) ?? ""
+  );
+}
+
+/**
  * The DIA credentials a firm will end up with after saving {@link input}, if they changed
  *
  * @param stored the firm's current values, `null` for a firm that is being created
@@ -84,8 +97,7 @@ export function pendingDiaCredentials(
     input.diaUsername !== undefined
       ? input.diaUsername
       : (stored?.diaUsername ?? null);
-  // both firm routes save a missing API key as ""
-  const apiKey = input.diaApiKey ?? "";
+  const apiKey = resolveDiaApiKey(stored, input);
   // the stored password is never sent back to the client, so any password sent is a new one
   const passwordChanged = !!input.diaPassword;
 
