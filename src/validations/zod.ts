@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BARCODE_TYPES } from "../constants/barcodes.js";
 
 export const serverCodeValidation = z
   .string()
@@ -55,6 +56,13 @@ export const firmFormValidation = z.object({
     .nullish(),
 
   discountsEnabled: z.boolean().optional(),
+
+  // no .default() for the same reason as discountsEnabled
+  barcodeTypes: z
+    .array(z.enum(BARCODE_TYPES))
+    .min(1, { error: "En az bir barkod türü seçilmelidir" })
+    .transform((types) => [...new Set(types)])
+    .optional(),
 });
 
 export const userFormValidation = z.object({

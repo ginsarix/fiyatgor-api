@@ -1,0 +1,1 @@
+ALTER TABLE "firms" ADD COLUMN "barcode_types" text[] DEFAULT '{"ean-13","upc-a","ean-8","upc-e","code-128","qr"}' NOT NULL;

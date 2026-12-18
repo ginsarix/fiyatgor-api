@@ -12,6 +12,8 @@ import { catalogsTable } from "../db/schemas/catalogs.js";
 import {
   getFirmIdByFirmCode,
   getFirmIdByServerCode,
+  getFirmSettingsByFirmCode,
+  getFirmSettingsByServerCode,
 } from "../services/firm.js";
 import {
   findProductByAnyBarcode,
@@ -91,6 +93,44 @@ export function registerPublicRoutes(app: Hono) {
         product: resolveDiscountStatus(product, firm.discountsEnabled),
         message: "Eşleşen ürün başarıyla getirildi",
       });
+    },
+  );
+
+  app.get(
+    "/servers/:serverCode/settings",
+    zValidator("param", z.object({ serverCode: serverCodeValidation })),
+    async (c) => {
+      const { serverCode } = c.req.valid("param");
+
+      const settings = await getFirmSettingsByServerCode(db, serverCode);
+
+      if (!settings) {
+        return c.json(
+          { message: `${serverCode} sunucu kodlu bir firma bulunamadı` },
+          404,
+        );
+      }
+
+      return c.json(settings);
+    },
+  );
+
+  app.get(
+    "/firms/:firmCode/settings",
+    zValidator("param", z.object({ firmCode: firmCodeValidation })),
+    async (c) => {
+      const { firmCode } = c.req.valid("param");
+
+      const settings = await getFirmSettingsByFirmCode(db, firmCode);
+
+      if (!settings) {
+        return c.json(
+          { message: `${firmCode} firma kodlu bir firma bulunamadı` },
+          404,
+        );
+      }
+
+      return c.json(settings);
     },
   );
 
