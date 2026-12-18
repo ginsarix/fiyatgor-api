@@ -69,6 +69,7 @@ export const FirmSchema = z
     name: z.string(),
     diaServerCode: z.string().nullable(),
     diaFirmCode: z.number().int().nullable(),
+    barcodeTypes: z.array(z.enum(BARCODE_TYPES)),
     createdAt: z.string().datetime(),
     updatedAt: z.string().datetime().nullable(),
   })

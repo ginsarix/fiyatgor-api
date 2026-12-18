@@ -97,6 +97,7 @@ export function registerSuperAdminRoutes(app: Hono) {
       diaServerCode: f.diaServerCode,
       diaFirmCode: f.diaFirmCode,
       discountsEnabled: f.discountsEnabled,
+      barcodeTypes: f.barcodeTypes,
       createdAt: f.createdAt,
       updatedAt: f.updatedAt,
     }));
